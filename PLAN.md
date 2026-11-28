@@ -1,16 +1,24 @@
 # Agentic Trading — Active Plan & Ownership
 
 > Check this file before starting work. Claim a task, create a dedicated branch/worktree, and assign a **different** agent as reviewer before merging.
+> Parallel feature/review branches leave `PLAN.md` untouched; update `PLAN.md` once on `main` at merge time after cross-review.
+
+## Review Routing & Quota Policy
+
+- **Main Coder:** **Claude** (`claude/<task>`)
+- **First-Pass & Incremental Reviewer:** **Antigravity** (satisfies cross-model review under The One Rule; runs `uv sync`, `pytest`, `ruff`, `git diff --check`, routine PR reviews, and follow-up blocker checks)
+- **Critical One-Shot Sign-Off:** **Codex** (`reasoning effort: high`, reserved for one-shot sign-offs on high-risk financial/security milestones—contracts, PIT storage, deterministic risk, order/reconciliation—after Antigravity pre-checks pass, using scoped incremental diffs)
 
 ## Active Tasks
 
 | ID | Task | Owner Agent | Branch / Worktree | Reviewer Agent | Status |
 | --- | --- | --- | --- | --- | --- |
 | T-01 | Lock Phase 1 scope, market tournament, daily timeframe & RFC-001 (`docs/RFC-001.md`) | Antigravity + User | `main` (bootstrap) | Claude & Codex (`T-02a`, `T-02b`) | `done` |
-| T-02a | Review `docs/RFC-001.md`: MVP minimalism, tournament statistical bar, HITL biases, security/compliance | Claude | `claude/rfc-001-review` | Antigravity / Codex | `pending` |
-| T-02b | Review `docs/RFC-001.md`: `uv` Python ≤3.13 dependency matrix, Pydantic v2 contracts, MCP split, edge cases | Codex | `codex/rfc-001-spec` | Claude / Antigravity | `pending` |
-| T-03 | Initialize `uv` workspace, core schemas, and `MarketDataAdapter` interface | Codex (or Claude) | TBD | Different from Owner | `pending` |
-| T-04 | Build deterministic `vectorbt` daily-bar US Equities vs. Crypto Majors tournament harness | Claude (or Antigravity) | TBD | Different from Owner | `pending` |
+| T-01b | Phase 1 hardening addendum, lean Weeks 1–2 alignment, Google triage & split `.env.*.example` | Antigravity | `agy/rfc-001-addendum` | Codex (`task-213`) | `done` |
+| T-02a | Review `docs/RFC-001.md`: MVP minimalism, tournament statistical bar, HITL biases, security/compliance | Claude | `claude/rfc-001-review` | Antigravity (first-pass) + Codex (critical sign-off) | `pending` |
+| T-02b | Review `docs/RFC-001.md`: `uv` Python ≤3.13 dependency matrix, Pydantic v2 contracts, MCP split, edge cases | Codex | `codex/rfc-001-spec` | Antigravity | `done` |
+| T-03 | Initialize `uv` workspace (`CPython 3.12`), Pydantic v2 contracts, online wheel-only lock verification & `MarketDataAdapter` | Claude | `claude/t-03-uv-contracts` | Antigravity (first-pass) + Codex (critical sign-off) | `pending` |
+| T-04 | Build deterministic `vectorbt` daily-bar US Equities vs. Crypto Majors tournament harness | Claude | `claude/t-04-tournament` | Antigravity (first-pass) + Codex (critical sign-off) | `pending` |
 
 ## Cross-Review Log
 
@@ -18,4 +26,5 @@
 
 | Branch | Author Agent | Reviewer Agent | Verdict | Notes |
 | --- | --- | --- | --- | --- |
-| — | — | — | — | — |
+| `agy/rfc-001-addendum` (`6e1a763`) | Antigravity | Codex (`task-213`) | `Approve` | All blockers resolved (`git diff --check` clean; blank `.env.*.example` templates; private `alpaca-py` sole Phase 1 submission path). Non-blocking note: clarify `docs/RFC-001.md:134` (`RESEARCHED` step) uses sanitized PIT projections via static read interface. |
+| `codex/rfc-001-spec` (`b945ade`) | Codex | Antigravity | `Approve` | Verified `uv 0.11.8` / `macOS 15.0.1` `arm64` / `CPython 3.12.5` baseline, 8 strict Pydantic v2 contracts, 3-process MCP isolation, and equity/crypto reconciliation rules. Non-blocking `T-03` items: run online wheel-only `uv lock --no-build` check and keep `langextract`/`mcp-toolbox` outside `apps/paper`. |
