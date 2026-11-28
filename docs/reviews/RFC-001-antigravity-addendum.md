@@ -1,7 +1,7 @@
 # RFC-001 Addendum: Adversarial Hardening & Local Baseline Notes
 
-**Author:** Antigravity (`agy/rfc-001-addendum`)  
-**Status:** Updated per Codex cross-review (`b945ade` §5)  
+**Author:** Antigravity (`agy/rfc-001-addendum`)
+**Status:** Updated per Codex cross-review (`task-174`)
 **Scope:** Concrete refinements to `docs/RFC-001.md` and Phase 1 repo hygiene prior to `T-03` implementation.
 
 ---
@@ -43,10 +43,16 @@ Historical backtests run zero LLM calls and zero HITL gates, whereas forward pap
 
 Use matched simulations to separate selection/sizing effects from delay/fill effects, keeping raw ledger differences explicitly labeled as end-to-end policy effects. **Mandatory HITL confirmation remains non-negotiable for every Phase 1 broker paper entry**—negative `Agent Alpha` or `Human Alpha` triggers strategy/prompt review rather than auto-bypassing human approval.
 
-### D. Bracket-Order Reality & Secret Isolation
+### D. Self-Contained Process, Execution & Credential Controls
 - **Phase 1 Broker Paper Path:** Restrict Phase 1 broker paper execution to **long-only, whole-share US equity native brackets** on a dedicated Alpaca paper account; evaluate crypto majors through deterministic backtest and forward simulation (`shadow_only`) until native OCO/reconciler parity is built in Phase 2.
-- **Lifecycle & Incident Handling:** Enforce durable SQLite WAL outbox dispatch, reconnect reconciliation, partial-entry remainder cancellation & OCO repair, corporate-action freezes, double-exit detection, and `unprotected_alert` / `unknown` entry freezes as specified in `docs/reviews/RFC-001-codex-spec.md` §4.
-- **Process & Credential Boundaries:** Research Agents receive data strictly through the read-only MCP registry / pinned Parquet manifests and hold **zero** vendor trading or raw Alpaca data credentials (`.env.research.example` contains only LLM/local paths). Paper credentials live in `.env.paper` / macOS Keychain owned solely by the trusted paper process, where `TRADING_MODE`, `ALLOW_LIVE_TRADING`, and `ALPACA_PAPER_BASE_URL` are validated against a fixed hard-coded paper policy and credential-bearing headers are never logged.
+- **Deterministic Outbox & Lifecycle Controls (Self-Contained Baseline):**
+  - Persist approvals, preflight checks, and outbox intents in a single-writer SQLite WAL journal owned exclusively by the trusted paper process, generating deterministic `idempotency_key`s and never auto-resending ambiguous `submit_unknown` creates without client-order-ID lookup and position reconciliation.
+  - Handle **partial entry exposure** by canceling entry remainders at TTL and attaching a single exit-only OCO only after old children are confirmed terminal; verify **stop eligibility on reconnect** (marking coverage `unknown` or `unprotected_alert` and freezing new entries on missing/mismatched stops); freeze symbols across **splits/corporate actions** until unit-basis reconciliation completes; reconcile **double exits** before any reduce-only cleanup; and enforce `max_slippage_bps` + quote staleness bounds at preflight.
+  - *(Merge ordering note: detailed Pydantic contracts and broker reconciliation fixtures are specified in `codex/rfc-001-spec`, which must also be reviewed/merged for `T-03`.)*
+- **Three Process Identities & Egress Restrictions:**
+  1. **Research Sandbox + Read MCP:** Zero brokerage/paper credentials, no general outbound network, no shell/filesystem write access, and no access to `proposals.sqlite`. Exposes only static allowlisted read handlers (`get_daily_bars`, `get_universe_snapshot`, `get_market_calendar`, `get_corporate_actions`, and sanitized account/position projections) with mandatory `as_of_ts` filtering.
+  2. **Data Collector:** Pulls historical data via fixed allowlisted read methods (HTTPS GET to pinned provider origins via a private egress gateway; no redirects or unrestricted hosts) and publishes immutable Parquet manifests.
+  3. **Trusted Paper App:** Exclusively holds `.env.paper` / macOS Keychain credentials, validates `TRADING_MODE`, `ALLOW_LIVE_TRADING`, and `ALPACA_PAPER_BASE_URL` against a fixed hard-coded paper policy at startup, restricts egress to fixed paper HTTPS endpoints, and redacts credential-bearing headers from all logs.
 
 ### E. Multi-Agent Workflow Conflict Prevention
 - Parallel branches (`T-02a`, `T-02b`, etc.) write only to their assigned review/spec artifacts (`docs/reviews/<task>.md`) and leave `PLAN.md` untouched on feature branches.
@@ -57,6 +63,6 @@ Use matched simulations to separate selection/sizing effects from delay/fill eff
 ## 3. Google Agent Ecosystem Triage Additions (Added to `docs/RFC-001.md`)
 
 From the 20-repo Google/Gemini agent ecosystem review, **3 high-signal items** were added to `docs/RFC-001.md` (§2 & §5) while keeping the remaining frameworks/protocols (`adk-python`, `ax`, `genkit`, `A2A`, `agentmesh`, `gemini-cli`, etc.) out of Phase 1 to preserve *"Start with 3, not 20"*:
-1. **`google/langextract` (Late Phase 1 / Phase 2):** Source-span-grounded extraction for `ResearchDossier` filings/news so PIT (`as_of_ts`) and post-mortem claims trace back to exact source passages (isolated outside `apps/paper`).
-2. **`googleapis/mcp-toolbox` (Late Phase 1–3, Read-Only):** Parameterized read-only SQL MCP server for DuckDB/SQLite/PostgreSQL so Research Agents never touch raw DB shells or write credentials (isolated in `apps/research-mcp`).
+1. **`google/langextract` (Late Phase 1 / Phase 2):** Source-span-grounded extraction for `ResearchDossier` filings/news; reject ungrounded extractions by requiring verified character/text spans before accepting evidence into PIT (`as_of_ts`) or post-mortem records (isolated outside `apps/paper`).
+2. **`googleapis/mcp-toolbox` (Late Phase 1–3, Read-Only Projections):** Parameterized, `as_of_ts`-scoped read-only SQL queries over **published read-only SQLite (Phase 1–2) and PostgreSQL (Phase 3) projections** (never the raw `proposals.sqlite` execution journal). Keep DuckDB behind the existing static Python read adapter unless Toolbox support is qualified.
 3. **`google/elephant-goldfish-model` (Phase 1 Pattern Only):** Zero-dependency fresh-context isolation applied to **Coder → Reviewer** diffs and **Bull Thesis → Bear Falsifier** debates.
