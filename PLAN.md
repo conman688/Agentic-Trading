@@ -5,7 +5,9 @@
 
 ## Review Routing & Quota Policy
 
-- **Main Coder:** **Claude** (`claude/<task>`)
+- **Main Coder:** **Claude** (`claude/<task>`, `--model opus`, stripping startup bloat with `--strict-mcp-config --disable-slash-commands --no-chrome`):
+  - `--effort high` for architecture, quant statistical design, risk engine, and core backtest/strategy logic (`T-02a`, `T-04`).
+  - `--effort medium` (or `low`) for straightforward scaffolding, wiring, and well-specified schema/test implementation (`T-03`).
 - **First-Pass & Incremental Reviewer:** **Antigravity** (satisfies cross-model review under The One Rule; runs `uv sync`, `pytest`, `ruff`, `git diff --check`, routine PR reviews, and follow-up blocker checks)
 - **Critical One-Shot Sign-Off:** **Codex** (`reasoning effort: high`, reserved for one-shot sign-offs on high-risk financial/security milestones—contracts, PIT storage, deterministic risk, order/reconciliation—after Antigravity pre-checks pass, using scoped incremental diffs)
 
