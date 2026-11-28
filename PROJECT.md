@@ -30,13 +30,15 @@
 - **Claude / Claude Code (Main Coder):** Primary implementation (`T-03`, `T-04`, etc.), quant rigor & statistical bar (`T-02a`), security boundaries, strategy/risk logic, and deep RFC design.
 - **Codex (Critical Sign-Off Reviewer):** Dependency compatibility (`uv` / Python ≤3.13), Pydantic v2 interface contracts, failure-mode specs (`T-02b`), and one-shot adversarial sign-off on high-risk financial/security diffs (contracts, PIT storage, risk engine, execution/reconciliation).
 - **Caveman Always-On (Claude & Codex):** Both Claude (`~/.claude/plugins/cache/caveman/caveman/4.0.1`) and Codex (`~/.codex/plugins/cache/caveman/caveman/4.2.0`) always run in `caveman` mode for session/CLI replies (and `caveman-review` for diff reviews), keeping persisted code, docs, and commits in clear plain prose.
+- **Deterministic Pre-Review Gate (Token Conservation):** Before invoking Codex for any critical sign-off, Antigravity verifies `uv sync --locked`, `pytest`, `ruff`, and `git diff --check` locally and passes only scoped diffs (plus `graphify` AST queries once `T-03b` is live).
 
 ## 4. Trading & Safety Guardrails
 - **Point-in-Time (PIT) Integrity:** Every dataset, feature, and agent tool call must enforce an explicit `as_of_ts` (zero look-ahead bias).
 - **Zero-Trust Research Plane:** Research agents are read-only with respect to brokerages and have zero write keys or unsandboxed shell execution.
 - **Paper / Dry-Run First:** No live capital or live order execution until Phase 1 tournament + paper HITL exit gates pass and the human explicitly approves.
+- **Runtime LLM Setup Cap & Caching:** Deterministic `vectorbt` screening runs at zero LLM cost; only top-ranked setups (capped per day) enter LLM research/Bear falsification, and `langextract` extractions are cached by `(instrument_id, source_revision)`.
 - **No Secrets in Git:** Keep API keys, wallet seeds, and tokens in `.env` (gitignored)—never commit or echo them.
 
 ## 5. Architecture & Commands
-- **Python Environment:** Managed with `uv` (pin Python `<=3.13`, e.g. `3.12` or `3.13`, since host default is `3.14.7` and quant wheels like `arcticdb` target `<=3.13`—pending Codex dependency audit in `T-02b`).
-- **Install / Test / Run:** TBD after `T-02b` (`uv` workspace setup).
+- **Python Environment:** Managed with `uv 0.11.8` pinned to **CPython `3.12.5`** (root workspace for `packages/contracts` + `apps/paper`; separate `uv.lock` environments for `apps/quant` and `apps/research-mcp` per [RFC-001-codex-spec.md](docs/reviews/RFC-001-codex-spec.md)).
+- **Install / Test / Run:** Concrete lockfiles and test/run commands land in `T-03`.
