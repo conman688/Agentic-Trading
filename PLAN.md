@@ -9,7 +9,9 @@
   - `--effort high` for architecture, quant statistical design, risk engine, and core backtest/strategy logic (`T-02a`, `T-04`).
   - `--effort medium` (or `low`) for straightforward scaffolding, wiring, and well-specified schema/test implementation (`T-03`).
 - **First-Pass & Incremental Reviewer:** **Antigravity** (satisfies cross-model review under The One Rule; runs `uv sync`, `pytest`, `ruff`, `git diff --check`, routine PR reviews, and follow-up blocker checks)
-- **Critical One-Shot Sign-Off:** **Codex** (`reasoning effort: high`, reserved for one-shot sign-offs on high-risk financial/security milestones—contracts, PIT storage, deterministic risk, order/reconciliation—after Antigravity pre-checks pass, using scoped incremental diffs)
+- **Critical One-Shot Sign-Off:** **Codex** (`gpt-6.2-sol`, invoked one-shot after Antigravity pre-checks pass, using scoped incremental diffs):
+  - `reasoning effort: high` (`-c model_reasoning_effort="high"`) for high-risk financial/security sign-offs (contracts, PIT storage, deterministic risk engine, order/reconciliation).
+  - `reasoning effort: medium` (`-c model_reasoning_effort="medium"`) for easier tasks (docs, hygiene, minor deltas, routine diffs).
 
 ## Active Tasks
 
