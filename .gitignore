@@ -14,6 +14,7 @@ __pycache__/
 .mypy_cache/
 data/
 logs/
+graphify-out/
 *.parquet
 *.duckdb
 *.duckdb.wal
