@@ -48,3 +48,13 @@ Measure `Agent Alpha = Shadow-Agent - Shadow-Det` and `Human Alpha = Live-Paper 
 
 ### E. Multi-Agent Workflow Conflict Prevention
 - Parallel tasks (`T-02a`, `T-02b`, etc.) should write outputs to `docs/reviews/<task>.md` and avoid editing `PLAN.md` directly on feature branches; update `PLAN.md` status and Cross-Review Log once on `main` at merge time.
+
+---
+
+## 3. Google Agent Ecosystem Triage Additions (Added to `docs/RFC-001.md`)
+
+From the 20-repo Google/Gemini agent ecosystem review, **3 high-signal items** were added to `docs/RFC-001.md` (§2 & §5) while keeping the remaining frameworks/protocols (`adk-python`, `ax`, `genkit`, `A2A`, `agentmesh`, `gemini-cli`, etc.) out of Phase 1 to preserve *"Start with 3, not 20"*:
+1. **`google/langextract` (Late Phase 1 / Phase 2):** Source-span-grounded extraction for `ResearchDossier` filings/news so PIT (`as_of_ts`) and post-mortem claims trace back to exact source passages.
+2. **`googleapis/mcp-toolbox` (Late Phase 1–3, Read-Only):** Parameterized read-only SQL MCP server for DuckDB/SQLite/PostgreSQL so Research Agents never touch raw DB shells or write credentials.
+3. **`google/elephant-goldfish-model` (Phase 1 Pattern Only):** Zero-dependency fresh-context isolation applied to **Coder → Reviewer** diffs and **Bull Thesis → Bear Falsifier** debates.
+
