@@ -29,6 +29,7 @@
 - **Antigravity:** Orchestration, integration, spec/plan alignment (`/plan`, `/grill-me`), first-pass/incremental diff reviews & local test verification, parallel exploration (`/teamwork`), and browser/E2E UI verification (`/browser`).
 - **Claude / Claude Code (Main Coder):** Primary implementation (`T-03`, `T-04`, etc.), quant rigor & statistical bar (`T-02a`), security boundaries, strategy/risk logic, and deep RFC design.
 - **Codex (Critical Sign-Off Reviewer):** Dependency compatibility (`uv` / Python ≤3.13), Pydantic v2 interface contracts, failure-mode specs (`T-02b`), and one-shot adversarial sign-off on high-risk financial/security diffs (contracts, PIT storage, risk engine, execution/reconciliation).
+- **Caveman Always-On (Claude & Codex):** Both Claude (`~/.claude/plugins/cache/caveman/caveman/4.0.1`) and Codex (`~/.codex/plugins/cache/caveman/caveman/4.2.0`) always run in `caveman` mode for session/CLI replies (and `caveman-review` for diff reviews), keeping persisted code, docs, and commits in clear plain prose.
 
 ## 4. Trading & Safety Guardrails
 - **Point-in-Time (PIT) Integrity:** Every dataset, feature, and agent tool call must enforce an explicit `as_of_ts` (zero look-ahead bias).
