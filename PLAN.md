@@ -23,7 +23,7 @@
 | T-02b | Review `docs/RFC-001.md`: `uv` Python ≤3.13 dependency matrix, Pydantic v2 contracts, MCP split, edge cases | Codex | `codex/rfc-001-spec` | Antigravity | `done` |
 | T-03 | Initialize `uv` workspace (`CPython 3.12`), Pydantic v2 contracts, online wheel-only lock verification & `MarketDataAdapter` | Claude | `claude/t-03-uv-contracts` | Antigravity | `done` |
 | T-03b | Enable `graphify` code-only AST graph (`--no-viz`), `graphify hook install` & `CLAUDE.md`/`AGENTS.md` query routing post-`T-03` | Antigravity | `agy/t-03b-graphify` | Claude | `done` |
-| T-04 | Build deterministic `vectorbt` daily-bar US Equities vs. Crypto Majors tournament harness | Claude | `claude/t-04-tournament` | Antigravity (Codex when quota resets) | `in_progress` |
+| T-04 | Build deterministic `vectorbt` daily-bar US Equities vs. Crypto Majors tournament harness | Claude | `claude/t-04-tournament` | Antigravity (Codex when quota resets) | `pending` |
 
 ## Cross-Review Log
 
