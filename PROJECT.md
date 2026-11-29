@@ -36,7 +36,7 @@
 - **Point-in-Time (PIT) Integrity:** Every dataset, feature, and agent tool call must enforce an explicit `as_of_ts` (zero look-ahead bias).
 - **Zero-Trust Research Plane:** Research agents are read-only with respect to brokerages and have zero write keys or unsandboxed shell execution.
 - **Paper / Dry-Run First:** No live capital or live order execution until Phase 1 tournament + paper HITL exit gates pass and the human explicitly approves.
-- **Runtime LLM Setup Cap & Caching:** Deterministic `vectorbt` screening runs at zero LLM cost; only top-ranked setups (capped per day) enter LLM research/Bear falsification, and `langextract` extractions are cached by `(instrument_id, source_revision)`.
+- **Runtime LLM Setup Cap & Caching:** Deterministic `vectorbt` screening runs at zero LLM cost; only top-ranked setups (capped per day) enter LLM research/Bear falsification, and `langextract` extractions are cached by `(instrument_id, source_revision, extractor_version, prompt_hash)`.
 - **No Secrets in Git:** Keep API keys, wallet seeds, and tokens in `.env` (gitignored)—never commit or echo them.
 
 ## 5. Architecture & Commands
