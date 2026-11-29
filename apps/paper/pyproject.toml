@@ -1,0 +1,12 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trading-paper"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = ["trading-contracts", "alpaca-py==0.43.4"]
+
+[tool.uv.sources]
+trading-contracts = { workspace = true }

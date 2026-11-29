@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trading-quant"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "trading-contracts",
+    "duckdb==1.4.4", "pyarrow==23.0.1",
+    "alpaca-py==0.43.4", "ccxt==4.5.55",
+    "vectorbt==0.28.5", "numpy==2.3.5", "pandas==2.3.3",
+    "numba==0.63.1", "llvmlite==0.46.0",
+    # vectorbt 0.28.5 imports plotly's scattermapbox, which plotly 7 removed.
+    "plotly==5.24.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3"]
+
+[tool.uv]
+required-version = "==0.11.8"
+environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'"]
+required-environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'"]
+
+[tool.uv.sources]
+trading-contracts = { path = "../../packages/contracts" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
