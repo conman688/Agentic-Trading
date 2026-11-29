@@ -41,4 +41,8 @@
 
 ## 5. Architecture & Commands
 - **Python Environment:** Managed with `uv 0.11.8` pinned to **CPython `3.12.5`** (root workspace for `packages/contracts` + `apps/paper`; separate `uv.lock` environments for `apps/quant` and `apps/research-mcp` per [RFC-001-codex-spec.md](docs/reviews/RFC-001-codex-spec.md)).
-- **Install / Test / Run:** Concrete lockfiles and test/run commands land in `T-03`.
+- **Install / Test / Lint:**
+  - Root (`packages/contracts` + `apps/paper`): `uv sync --locked --all-packages && uv run --locked pytest -q && uv run --locked ruff check .`
+  - Paper-only runtime sync: `uv sync --locked --package trading-paper --no-build --no-install-local && uv sync --locked --package trading-paper`
+  - Quant (`apps/quant`): `(cd apps/quant && uv sync --locked && uv run --locked pytest -q)`
+  - Research MCP (`apps/research-mcp`): `(cd apps/research-mcp && uv sync --locked && uv run --locked pytest -q)`

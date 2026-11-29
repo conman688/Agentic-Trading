@@ -2,7 +2,7 @@
 
 Semi-agentic quantitative trading system built around a strict separation of responsibilities: **deterministic code owns math, risk, sizing, and execution; AI agents own hypothesis generation, robustness design, Bear-case falsification, and post-mortems**.
 
-> **Status:** Phase 1 Architecture & Specification (`T-01`, `T-01b`, `T-02b` complete; `T-02a` and `T-03` next).  
+> **Status:** Phase 1 Core Workspace & Contracts Complete (`T-01`, `T-01b`, `T-02a`, `T-02b`, `T-03` done; `T-03b` and `T-04` next).  
 > **Operating Mode:** Paper and backtest only until out-of-sample positive expectancy is statistically proven and human-approved.
 
 ---
@@ -21,11 +21,16 @@ Semi-agentic quantitative trading system built around a strict separation of res
 
 | Path | Purpose |
 | --- | --- |
+| [`packages/contracts/`](packages/contracts/) | Market-agnostic Pydantic v2 contracts, `research_gate`, and PIT protocols (`MarketDataAdapter`, `StorageBackend`) |
+| [`apps/paper/`](apps/paper/) | Isolated trusted paper execution workspace (`trading-contracts` + `alpaca-py` only) |
+| [`apps/quant/`](apps/quant/) | Standalone quant environment (`ParquetDuckDBStore`, `vectorbt`, `numba`, `ccxt`, `duckdb`, `pyarrow`) |
+| [`apps/research-mcp/`](apps/research-mcp/) | Standalone 6-tool `as_of_ts` static Research MCP server + private 3-tool Collector worker |
 | [`PROJECT.md`](PROJECT.md) | Canonical project guide, safety guardrails, and **The One Rule** |
 | [`PLAN.md`](PLAN.md) | Active task ownership, effort/routing policy, and cross-review log |
 | [`docs/RFC-001.md`](docs/RFC-001.md) | System architecture, repo triage, HITL state machine, and phased roadmap |
 | [`docs/reviews/RFC-001-antigravity-addendum.md`](docs/reviews/RFC-001-antigravity-addendum.md) | Phase 1 hardening addendum and local host baseline notes |
 | [`docs/reviews/RFC-001-codex-spec.md`](docs/reviews/RFC-001-codex-spec.md) | `uv` / CPython 3.12 isolation spec, 8 Pydantic v2 contracts, MCP split, and bracket reconciliation |
+| [`docs/reviews/RFC-001-claude-review.md`](docs/reviews/RFC-001-claude-review.md) | Phase 1 statistical bar (G1–G12), HITL alpha evaluation, and security/compliance review |
 | [`.env.research.example`](.env.research.example) | Research-plane env template (zero brokerage keys) |
 | [`.env.paper.example`](.env.paper.example) | Trusted paper-execution env template (`TRADING_MODE=paper`, `ALLOW_LIVE_TRADING=false`) |
 | [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md), [`.agents/rules/`](.agents/rules/multi-agent-workflow.md) | Multi-agent workflow, worktree isolation, and `caveman` rules |
@@ -45,4 +50,9 @@ Semi-agentic quantitative trading system built around a strict separation of res
 ## Environment Baseline
 
 - **Toolchain:** `uv 0.11.8` + **CPython `3.12.5`** (isolated root workspace for `packages/contracts` + `apps/paper`; standalone lockfiles for `apps/quant` and `apps/research-mcp`).
-- **Install / Test / Run:** Workspace setup and locked verification commands will be added in `T-03`.
+- **Install / Test / Lint:**
+  ```sh
+  uv sync --locked --all-packages && uv run --locked pytest -q && uv run --locked ruff check .
+  (cd apps/quant && uv sync --locked && uv run --locked pytest -q)
+  (cd apps/research-mcp && uv sync --locked && uv run --locked pytest -q)
+  ```
