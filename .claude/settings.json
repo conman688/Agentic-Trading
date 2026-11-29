@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/conor123/.local/bin/graphify hook-guard search",
+            "command": "PATH=\"$HOME/.local/bin:$PATH\" command -v graphify >/dev/null 2>&1 && PATH=\"$HOME/.local/bin:$PATH\" graphify hook-guard search || true",
             "timeout": 10
           }
         ]
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/conor123/.local/bin/graphify hook-guard read",
+            "command": "PATH=\"$HOME/.local/bin:$PATH\" command -v graphify >/dev/null 2>&1 && PATH=\"$HOME/.local/bin:$PATH\" graphify hook-guard read || true",
             "timeout": 10
           }
         ]
