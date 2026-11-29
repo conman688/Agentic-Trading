@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PATH=\"$HOME/.local/bin:$PATH\" command -v graphify >/dev/null 2>&1 && PATH=\"$HOME/.local/bin:$PATH\" graphify hook-guard search || true",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PATH=\"$HOME/.local/bin:$PATH\" command -v graphify >/dev/null 2>&1 && PATH=\"$HOME/.local/bin:$PATH\" graphify hook-guard read || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

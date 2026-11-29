@@ -56,3 +56,8 @@ Semi-agentic quantitative trading system built around a strict separation of res
   (cd apps/quant && uv sync --locked && uv run --locked pytest -q)
   (cd apps/research-mcp && uv sync --locked && uv run --locked pytest -q)
   ```
+- **Code Graph (`graphify`, gitignored in `graphify-out/`):**
+  ```sh
+  graphify update . --no-cluster && graphify cluster-only . --no-viz --no-label
+  graphify hook install   # installs local git hooks and the merge.graphify.driver referenced by .gitattributes
+  ```
