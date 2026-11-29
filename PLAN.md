@@ -22,8 +22,8 @@
 | T-02a | Review `docs/RFC-001.md`: MVP minimalism, tournament statistical bar, HITL biases, security/compliance | Claude | `claude/rfc-001-review` | Antigravity | `done` |
 | T-02b | Review `docs/RFC-001.md`: `uv` Python ≤3.13 dependency matrix, Pydantic v2 contracts, MCP split, edge cases | Codex | `codex/rfc-001-spec` | Antigravity | `done` |
 | T-03 | Initialize `uv` workspace (`CPython 3.12`), Pydantic v2 contracts, online wheel-only lock verification & `MarketDataAdapter` | Claude | `claude/t-03-uv-contracts` | Antigravity | `done` |
-| T-03b | Enable `graphify` code-only AST graph (`--no-viz`), `graphify hook install` & `CLAUDE.md`/`AGENTS.md` query routing post-`T-03` | Antigravity | `agy/t-03b-graphify` | Claude | `in_progress` |
-| T-04 | Build deterministic `vectorbt` daily-bar US Equities vs. Crypto Majors tournament harness | Claude | `claude/t-04-tournament` | Antigravity (Codex when quota resets) | `pending` |
+| T-03b | Enable `graphify` code-only AST graph (`--no-viz`), `graphify hook install` & `CLAUDE.md`/`AGENTS.md` query routing post-`T-03` | Antigravity | `agy/t-03b-graphify` | Claude | `done` |
+| T-04 | Build deterministic `vectorbt` daily-bar US Equities vs. Crypto Majors tournament harness | Claude | `claude/t-04-tournament` | Antigravity (Codex when quota resets) | `in_progress` |
 
 ## Cross-Review Log
 
@@ -35,3 +35,4 @@
 | `codex/rfc-001-spec` (`b945ade`) | Codex | Antigravity | `Approve` | Verified `uv 0.11.8` / `macOS 15.0.1` `arm64` / `CPython 3.12.5` baseline, 8 strict Pydantic v2 contracts, 3-process MCP isolation, and equity/crypto reconciliation rules. Non-blocking `T-03` items: run online wheel-only `uv lock --no-build` check and keep `langextract`/`mcp-toolbox` outside `apps/paper`. |
 | `claude/rfc-001-review` (`0bd504e`) | Claude | Antigravity | `Approve` | Clean `RFC-001-claude-review.md` (209 lines) + fixed `docs/RFC-001.md:134`. Defined ETF/Coinbase top-10 PIT universes, G1–G12 + DSR/PBO/weekly-grid rules, 3-ledger alpha decomposition, and security/Phase 3 tripwires. Non-blocking `T-04` items: verify live SEC/FINRA & Alpaca crypto fee rates before freezing `protocol_hash`. |
 | `claude/t-03-uv-contracts` (`0ecb851`) | Claude | Antigravity | `Approve` | Caught and resolved `plotly==5.24.1` pin for `vectorbt 0.28.5`; fixed initial `research-mcp` blocker (`4d652f9`) by splitting into 6-tool static `as_of_ts` Research MCP + private 3-tool Collector worker (`0ecb851`). Verified `142 passed` (`89` root + `11` quant + `42` research-mcp), `ruff check .` clean, `git diff --check` clean, and `apps/paper` isolation. |
+| `agy/t-03b-graphify` (`4fa937c`) | Antigravity | Claude (`task-461`) | `Approve` | Portable `graphify` PreToolUse hooks (`.claude/settings.json`, `.codex/hooks.json`), synced `CLAUDE.md`/`AGENTS.md` query-first rules, local post-commit/merge hooks, `.gitattributes`, and `README.md` setup docs (`401` nodes, `890` edges, `16.4x` benchmark reduction, 0 LLM tokens). |
