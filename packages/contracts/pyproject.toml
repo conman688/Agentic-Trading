@@ -1,0 +1,9 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trading-contracts"
+version = "0.1.0"
+requires-python = ">=3.11,<3.14"
+dependencies = ["pydantic==2.14.3"]
